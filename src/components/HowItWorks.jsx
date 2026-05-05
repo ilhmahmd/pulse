@@ -1,107 +1,212 @@
-import { useState, useEffect, useRef } from 'react'
-import { useInView } from '../hooks/useInView'
+import { useState, useRef } from 'react'
+import { motion, useScroll, AnimatePresence, useMotionValueEvent } from 'framer-motion'
+import { Shield, Activity, BarChart3, CheckCircle2 } from 'lucide-react'
 
 const steps = [
-  { icon: '⌀', title: 'Wear it', desc: 'Place PulseBand on your wrist. No setup required.', bg: 'linear-gradient(135deg,#8fb0a0,#5a8a70)' },
-  { icon: '〜', title: 'Data is captured', desc: 'Sensors monitor heart rate, movement, and sleep — continuously.', bg: 'linear-gradient(135deg,#7a9ab0,#4a6a8a)' },
-  { icon: '▐▌', title: 'Data is processed', desc: 'Information is structured into clear, readable patterns.', bg: 'linear-gradient(135deg,#9a8ab0,#6a5a8a)' },
-  { icon: '✓', title: 'Insight are delivered', desc: 'View your data instantly. No interpretation needed.', bg: 'linear-gradient(135deg,#b09a7a,#8a6a5a)' },
+  { 
+    id: 0,
+    icon: <Shield size={18} strokeWidth={2} />, 
+    title: 'Wear it', 
+    desc: 'Place PulseBand on your wrist. No setup required.', 
+    img: '/how-1.png', 
+  },
+  { 
+    id: 1,
+    icon: <Activity size={18} strokeWidth={2} />, 
+    title: 'Data is captured', 
+    desc: 'Sensors monitor heart rate, movement, and sleep — continuously.', 
+    img: '/how-2.png', 
+  },
+  { 
+    id: 2,
+    icon: <BarChart3 size={18} strokeWidth={2} />, 
+    title: 'Data is processed', 
+    desc: 'Information is structured into clear, readable patterns.', 
+    img: '/how-3.png', 
+  },
+  { 
+    id: 3,
+    icon: <CheckCircle2 size={18} strokeWidth={2} />, 
+    title: 'Insight are delivered', 
+    desc: 'View your data instantly. No interpretation needed.', 
+    img: '/how-4.png', 
+  },
 ]
 
 export default function HowItWorks() {
-  const sectionRef = useRef(null)
+  const targetRef = useRef(null)
   const [activeStep, setActiveStep] = useState(0)
-  const [ref, inView] = useInView()
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const section = sectionRef.current
-      if (!section) return
-      const rect = section.getBoundingClientRect()
-      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.5 - rect.top) / rect.height))
-      setActiveStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)))
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start start", "end end"]
+  })
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const stepIndex = Math.floor(latest * steps.length)
+    const safeIndex = Math.max(0, Math.min(steps.length - 1, stepIndex))
+    setActiveStep(safeIndex)
+  })
 
   return (
-    <section id="how" ref={sectionRef} style={{ padding: '110px 48px', background: '#f8f8f8' }}>
-      <div ref={ref} style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 60 }}>
-          <span style={{ background: '#efefef', borderRadius: 999, padding: '5px 14px', fontSize: 12, color: '#666' }}>
-            Process
-          </span>
-          <h2 style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: 'clamp(32px,4.5vw,58px)',
-            marginTop: 18, fontWeight: 400,
-            opacity: inView ? 1 : 0,
-            transform: inView ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.7s 0.1s, transform 0.7s 0.1s',
-          }}>
-            How it works
-          </h2>
-          <p style={{ fontSize: 14, color: '#777', marginTop: 12, opacity: inView ? 1 : 0, transition: 'opacity 0.7s 0.2s' }}>
-            PulseBand captures, processes, and presents your health data — continuously and clearly.
-          </p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 72, alignItems: 'center' }}>
-          {/* Left image */}
-          <div style={{
-            borderRadius: 22, overflow: 'hidden', aspectRatio: '4/5',
-            background: steps[activeStep].bg,
-            transition: 'background 0.7s ease',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            position: 'relative',
-          }}>
-            <div style={{ opacity: 0.35 }}>
-              <svg viewBox="0 0 340 240" width="260" height="190">
-                <rect x="125" y="12" width="90" height="48" rx="15" fill="#fff" />
-                <rect x="106" y="52" width="128" height="138" rx="30" fill="#f0f0f0" />
-                <rect x="125" y="172" width="90" height="48" rx="15" fill="#fff" />
-                <rect x="120" y="68" width="100" height="100" rx="20" fill="#ddd" />
-                <text x="134" y="110" fill="#666" fontSize="26" fontWeight="700" fontFamily="monospace">72</text>
-              </svg>
-            </div>
-            <div style={{
-              position: 'absolute', bottom: 20, left: 20,
-              background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(8px)',
-              borderRadius: 10, padding: '8px 14px', color: '#fff', fontSize: 12, fontWeight: 500,
+    <section ref={targetRef} style={{ 
+      height: '400vh', 
+      position: 'relative', 
+      background: '#fff',
+      fontFamily: '"Google Sans", sans-serif' 
+    }}>
+      
+      <div style={{ 
+        position: 'sticky', 
+        top: 0, 
+        height: '100vh', 
+        display: 'flex', 
+        flexDirection: 'column',
+        justifyContent: 'center',
+        overflow: 'hidden'
+      }}>
+        
+        <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', padding: '0 24px' }}>
+          
+          {/* Headline - Center Aligned */}
+          <div style={{ textAlign: 'center', marginBottom: '80px' }}>
+            <span style={{ 
+              background: '#f5f5f7', 
+              borderRadius: 999, 
+              padding: '6px 16px', 
+              fontSize: 12, 
+              color: '#1d1d1d', 
+              fontWeight: 500,
+              letterSpacing: '0.05em'
             }}>
-              Step {activeStep + 1} of {steps.length}
-            </div>
+              Process
+            </span>
+            <h2 style={{ 
+              fontSize: 'clamp(32px, 4vw, 48px)', 
+              marginTop: '20px', 
+              fontWeight: 600, 
+              color: '#111',
+              letterSpacing: '-0.02em'
+            }}>
+              How it works
+            </h2>
+            <p style={{ 
+              color: '#666', 
+              fontSize: '16px', 
+              marginTop: '12px', 
+              maxWidth: '500px', 
+              marginInline: 'auto' 
+            }}>
+              PulseBand captures, processes, and presents your health data — continuously and clearly.
+            </p>
           </div>
 
-          {/* Right steps */}
-          <div style={{ position: 'relative' }}>
-            <div style={{ position: 'absolute', left: 20, top: 8, bottom: 8, width: 1, background: '#e0e0e0' }} />
-            {steps.map((step, i) => (
-              <div key={i} style={{
-                display: 'flex', gap: 22, marginBottom: 32, position: 'relative',
-                opacity: activeStep === i ? 1 : 0.38,
-                transition: 'opacity 0.4s ease',
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: '1fr 1fr', 
+            gap: '80px', 
+            alignItems: 'center' // Memastikan grid kiri dan kanan center secara horizontal
+          }}>
+            
+            {/* Left Side: Long Portrait Image */}
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <div style={{
+                borderRadius: '24px', 
+                overflow: 'hidden', 
+                width: '100%',
+                maxWidth: '380px',
+                aspectRatio: '1 / 1.5',
+                background: '#f9f9f9',
+                position: 'relative',
+                border: '1px solid #f0f0f0'
               }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
-                  border: activeStep === i ? 'none' : '1.5px solid #ddd',
-                  background: activeStep === i ? '#111' : '#fff',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 13, color: activeStep === i ? '#fff' : '#aaa',
-                  transition: 'all 0.4s ease', zIndex: 1,
-                }}>{step.icon}</div>
-                <div style={{ paddingTop: 7 }}>
-                  <div style={{
-                    fontWeight: 600, fontSize: 16,
-                    fontFamily: activeStep === i ? "'DM Serif Display', serif" : "'DM Sans', sans-serif",
-                    color: activeStep === i ? '#111' : '#aaa',
-                    transition: 'color 0.4s',
-                  }}>{step.title}</div>
-                  <div style={{ fontSize: 13, color: '#999', marginTop: 5, lineHeight: 1.6 }}>{step.desc}</div>
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeStep}
+                    src={steps[activeStep].img}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </AnimatePresence>
               </div>
-            ))}
+            </div>
+
+            {/* Right Side: Step Content (Icon Beside Text) */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+              {steps.map((step, i) => {
+                const isActive = activeStep === i;
+                return (
+                  <div key={i} style={{ display: 'flex', gap: '24px', alignItems: 'stretch' }}>
+                    
+                    {/* Animated Line Indicator */}
+                    <div style={{ 
+                      width: 2, 
+                      background: '#f0f0f0', 
+                      position: 'relative', 
+                      flexShrink: 0
+                    }}>
+                      <motion.div
+                        initial={{ height: 0 }}
+                        animate={{ height: isActive ? '100%' : '0%' }}
+                        transition={{ duration: 0.3 }}
+                        style={{ 
+                          width: '100%', 
+                          background: '#000', 
+                          position: 'absolute', 
+                          top: 0, 
+                          left: 0 
+                        }}
+                      />
+                    </div>
+
+                    {/* Horizontal Item Content */}
+                    <motion.div 
+                      animate={{ opacity: isActive ? 1 : 0.2 }}
+                      transition={{ duration: 0.3 }}
+                      style={{ 
+                        display: 'flex', 
+                        gap: '20px', 
+                        alignItems: 'flex-start',
+                        padding: '10px 0'
+                      }}
+                    >
+                      {/* Icon Beside Text */}
+                      <div style={{
+                        width: 40, height: 40, borderRadius: '50%',
+                        background: '#f5f5f5', display: 'flex', 
+                        alignItems: 'center', justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
+                        {step.icon}
+                      </div>
+
+                      <div>
+                        <h3 style={{ 
+                          fontWeight: 500, 
+                          fontSize: '18px', 
+                          color: '#111', 
+                          marginBottom: '4px' 
+                        }}>
+                          {step.title}
+                        </h3>
+                        <p style={{ 
+                          fontSize: '14px', 
+                          color: '#666', 
+                          lineHeight: '1.5', 
+                          maxWidth: '300px' 
+                        }}>
+                          {step.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </div>
+                )
+              })}
+            </div>
+
           </div>
         </div>
       </div>

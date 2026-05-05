@@ -1,4 +1,5 @@
 import { useInView } from '../hooks/useInView'
+import { motion } from 'framer-motion'
 
 const testimonials = [
   { name: 'Rizky Mahendra', text: "It's minimal, but not limited. It gives me exactly what I need — heart rate, activity, and sleep — without adding unnecessary features.", color: '#c8b89a' },
@@ -12,60 +13,135 @@ const testimonials = [
 function TestimonialCard({ name, text, color }) {
   return (
     <div style={{
-      background: '#f2f2f2', borderRadius: 18, padding: '24px',
-      width: 320, flexShrink: 0, marginRight: 18,
+      background: '#f5f5f7', // Warna card sesuai request
+      borderRadius: 16, 
+      padding: '32px',
+      width: 350, 
+      flexShrink: 0, 
+      marginRight: 20,
+      border: '1px solid #efefef'
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
         <div style={{
-          width: 40, height: 40, borderRadius: '50%',
-          background: `${color}55`, border: `2px solid ${color}88`,
+          width: 44, height: 44, borderRadius: '50%',
+          background: `${color}33`, 
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontWeight: 700, fontSize: 16, color: '#555',
+          fontWeight: 600, fontSize: 15, color: '#444',
+          fontFamily: '"Google Sans", sans-serif'
         }}>{name[0]}</div>
-        <span style={{ fontWeight: 600, fontSize: 14 }}>{name}</span>
+        <span style={{ 
+          fontWeight: 600, 
+          fontSize: 15, 
+          color: '#111',
+          fontFamily: '"Google Sans", sans-serif' 
+        }}>{name}</span>
       </div>
-      <p style={{ fontSize: 13, color: '#666', lineHeight: 1.7 }}>{text}</p>
+      <p style={{ 
+        fontSize: 15, 
+        color: '#555', 
+        lineHeight: 1.6,
+        fontFamily: '"Google Sans", sans-serif',
+        letterSpacing: '-0.01em'
+      }}>{text}</p>
     </div>
   )
 }
 
 export default function Testimonials() {
   const [ref, inView] = useInView()
+  
+  // Duplikasi data untuk seamless loop
   const row1 = [...testimonials, ...testimonials]
   const row2 = [...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)]
 
   return (
-    <section style={{ padding: '110px 0', background: '#fff', overflow: 'hidden' }}>
-      <div ref={ref} style={{ textAlign: 'center', marginBottom: 56, padding: '0 48px' }}>
-        <span style={{ background: '#f0f0f0', borderRadius: 999, padding: '5px 14px', fontSize: 12, color: '#666' }}>
+    <section style={{ 
+      padding: '120px 0', 
+      background: '#fff', 
+      overflow: 'hidden',
+      fontFamily: '"Google Sans", sans-serif' 
+    }}>
+      {/* Header - Center Aligned */}
+      <div ref={ref} style={{ textAlign: 'center', marginBottom: 80, padding: '0 24px' }}>
+        <span style={{ 
+          background: '#f5f5f7', 
+          borderRadius: 999, 
+          padding: '6px 16px', 
+          fontSize: 12, 
+          color: '#111',
+          fontWeight: 500,
+          letterSpacing: '0.05em'
+        }}>
           Feedback
         </span>
         <h2 style={{
-          fontFamily: "'DM Serif Display', serif",
-          fontSize: 'clamp(32px,4.5vw,58px)',
-          marginTop: 18, fontWeight: 400,
+          fontSize: 'clamp(32px, 4vw, 48px)',
+          marginTop: 20, 
+          fontWeight: 600,
+          color: '#111',
+          letterSpacing: '-0.02em',
           opacity: inView ? 1 : 0,
-          transform: inView ? 'translateY(0)' : 'translateY(24px)',
-          transition: 'opacity 0.7s 0.1s, transform 0.7s 0.1s',
+          transform: inView ? 'translateY(0)' : 'translateY(20px)',
+          transition: 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)',
         }}>
           User perspective
         </h2>
-        <p style={{ fontSize: 14, color: '#888', marginTop: 10, opacity: inView ? 1 : 0, transition: 'opacity 0.7s 0.2s' }}>
+        <p style={{ 
+          fontSize: 16, 
+          color: '#666', 
+          marginTop: 12, 
+          maxWidth: 450, 
+          marginInline: 'auto',
+          opacity: inView ? 1 : 0, 
+          transition: 'opacity 0.8s 0.2s' 
+        }}>
           Experiences from daily use.
         </p>
       </div>
 
-      <div style={{ overflow: 'hidden', marginBottom: 18 }}>
-        <div className="marquee-left" style={{ display: 'flex', width: 'max-content' }}>
-          {row1.map((t, i) => <TestimonialCard key={i} {...t} />)}
+      {/* Marquee Container */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        
+        {/* Row 1: Left */}
+        <div style={{ overflow: 'hidden', display: 'flex' }}>
+          <motion.div 
+            animate={{ x: [0, -1500] }}
+            transition={{ 
+              duration: 40, // Durasi lambat (slow)
+              repeat: Infinity, 
+              ease: "linear" 
+            }}
+            style={{ display: 'flex' }}
+          >
+            {row1.map((t, i) => <TestimonialCard key={i} {...t} />)}
+          </motion.div>
+        </div>
+
+        {/* Row 2: Right */}
+        <div style={{ overflow: 'hidden', display: 'flex' }}>
+          <motion.div 
+            animate={{ x: [-1500, 0] }}
+            transition={{ 
+              duration: 45, // Durasi sedikit berbeda agar dinamis
+              repeat: Infinity, 
+              ease: "linear" 
+            }}
+            style={{ display: 'flex' }}
+          >
+            {row2.map((t, i) => <TestimonialCard key={i} {...t} />)}
+          </motion.div>
         </div>
       </div>
 
-      <div style={{ overflow: 'hidden' }}>
-        <div className="marquee-right" style={{ display: 'flex', width: 'max-content' }}>
-          {row2.map((t, i) => <TestimonialCard key={i} {...t} />)}
-        </div>
-      </div>
+      {/* Custom Keyframes (Bisa diletakkan di CSS global jika tidak memakai Framer Motion) */}
+      <style>{`
+        @font-face {
+          font-family: 'Google Sans';
+          font-style: normal;
+          font-weight: 400;
+          src: local('Google Sans Regular'), local('GoogleSans-Regular'), url(https://fonts.gstatic.com/s/googlesans/v14/4UaGrENHsxJlGDuGo1OIlL3Kwp5MKg.woff2) format('woff2');
+        }
+      `}</style>
     </section>
   )
 }

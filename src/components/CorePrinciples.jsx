@@ -16,10 +16,10 @@ function PrincipleCard({ icon, title, desc, index }) {
       viewport={{ once: true }}
       transition={{ duration: 0.7, delay: index * 0.15 }}
       style={{
-        background: '#ffffff', // Putih bersih agar kontras dengan bg section
+        background: '#f5f5f7', // Putih bersih agar kontras dengan bg section
         borderRadius: 16,
         padding: '32px 28px',
-        border: '1px solid #eaeaea',
+        // border: '1px solid #eaeaea',
       }}
     >
       <div style={{ color: '#000000', marginBottom: 64 }}>{icon}</div>
@@ -35,7 +35,7 @@ export default function CorePrinciples() {
       id="principles" 
       style={{ 
         padding: '160px 48px', // Gap atas bawah konsisten
-        background: '#fcfcfc', 
+        background: '#ffffff', 
         fontFamily: '"Google Sans", sans-serif' 
       }}
     >
@@ -47,11 +47,11 @@ export default function CorePrinciples() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             style={{ 
-              background: '#f0f0f0', 
+              background: '#f5f5f7', 
               borderRadius: 99, 
               padding: '6px 16px', 
               fontSize: 12, 
-              color: '#000000',
+              color: '#1d1d1d',
               fontWeight: 500
             }}
           >
