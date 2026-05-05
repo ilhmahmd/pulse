@@ -1,77 +1,139 @@
-import { useInView } from '../hooks/useInView'
-import BandSVG from './BandSVG'
+import { motion } from 'framer-motion';
+import { Activity, ShieldCheck, LayoutGrid, Zap } from 'lucide-react';
 
 const cards = [
-  { icon: '☑', title: 'Essential Tracking', desc: 'Only the data you need, nothing more' },
-  { icon: '〜', title: 'Continous Monitoring', desc: 'Always active. No interruptions.' },
-  { icon: '⊞', title: 'Clear Insight', desc: 'Data structured for immediate understanding.' },
-  { icon: '⌀', title: 'Minimal Form', desc: 'Lightweight design. Built to stay unnoticed.' },
-]
+  { icon: <Activity size={24} />, title: 'Essential Tracking', desc: 'Only the data you need, nothing more.' },
+  { icon: <ShieldCheck size={24} />, title: 'Continuous Monitoring', desc: 'Always active. No interruptions.' },
+  { icon: <LayoutGrid size={24} />, title: 'Clear Insight', desc: 'Data structured for immediate understanding.' },
+  { icon: <Zap size={24} />, title: 'Minimal Form', desc: 'Lightweight design. Built to stay unnoticed.' },
+];
 
-function PrincipleCard({ icon, title, desc, delay, inView }) {
+function PrincipleCard({ icon, title, desc, index }) {
   return (
-    <div style={{
-      background: '#efefef', borderRadius: 18, padding: '26px 22px',
-      opacity: inView ? 1 : 0,
-      transform: inView ? 'translateY(0)' : 'translateY(28px)',
-      transition: `opacity 0.65s ease ${delay}s, transform 0.65s ease ${delay}s`,
-    }}>
-      <div style={{ fontSize: 20, marginBottom: 24 }}>{icon}</div>
-      <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 7 }}>{title}</div>
-      <div style={{ fontSize: 13, color: '#777', lineHeight: 1.6 }}>{desc}</div>
-    </div>
-  )
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7, delay: index * 0.15 }}
+      style={{
+        background: '#ffffff', // Putih bersih agar kontras dengan bg section
+        borderRadius: 16,
+        padding: '32px 28px',
+        border: '1px solid #eaeaea',
+      }}
+    >
+      <div style={{ color: '#000000', marginBottom: 64 }}>{icon}</div>
+      <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 8, color: '#111' }}>{title}</div>
+      <div style={{ fontSize: 14, color: '#666', lineHeight: 1.6 }}>{desc}</div>
+    </motion.div>
+  );
 }
 
 export default function CorePrinciples() {
-  const [ref, inView] = useInView()
-
   return (
-    <section id="principles" style={{ padding: '110px 48px', background: '#f8f8f8' }}>
-      <div ref={ref} style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 64 }}>
-          <span style={{ background: '#efefef', borderRadius: 999, padding: '5px 14px', fontSize: 12, color: '#666' }}>
+    <section 
+      id="principles" 
+      style={{ 
+        padding: '160px 48px', // Gap atas bawah konsisten
+        background: '#fcfcfc', 
+        fontFamily: '"Google Sans", sans-serif' 
+      }}
+    >
+      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        
+        {/* Header Section */}
+        <div style={{ textAlign: 'center', marginBottom: 80 }}>
+          <motion.span 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            style={{ 
+              background: '#f0f0f0', 
+              borderRadius: 99, 
+              padding: '6px 16px', 
+              fontSize: 12, 
+              color: '#000000',
+              fontWeight: 500
+            }}
+          >
             Core Principles
-          </span>
-          <h2 style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: 'clamp(32px, 4.5vw, 58px)',
-            marginTop: 18, fontWeight: 400,
-            opacity: inView ? 1 : 0,
-            transform: inView ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.7s 0.1s, transform 0.7s 0.1s',
-          }}>
+          </motion.span>
+          
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{
+              fontSize: 'clamp(32px, 4.5vw, 52px)',
+              marginTop: 24, 
+              fontWeight: 600,
+              color: '#111',
+              letterSpacing: '-0.02em'
+            }}
+          >
             Essential, by design
-          </h2>
-          <p style={{
-            fontSize: 14, color: '#777', marginTop: 12,
-            opacity: inView ? 1 : 0, transition: 'opacity 0.7s 0.2s',
-          }}>
+          </motion.h2>
+          
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            style={{
+              fontSize: 16, 
+              color: '#666', 
+              marginTop: 16,
+              maxWidth: 500,
+              marginInline: 'auto'
+            }}
+          >
             PulseBand focuses on what matters. Each function is reduced to its most useful form.
-          </p>
+          </motion.p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 20, alignItems: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <PrincipleCard {...cards[0]} delay={0.05} inView={inView} />
-            <PrincipleCard {...cards[1]} delay={0.15} inView={inView} />
+        {/* Grid Content */}
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1fr 1.2fr 1fr', 
+          gap: 32, 
+          alignItems: 'center' 
+        }}>
+          
+          {/* Kolom Kiri */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <PrincipleCard {...cards[0]} index={0} />
+            <PrincipleCard {...cards[1]} index={1} />
           </div>
 
-          <div style={{
-            padding: '0 20px',
-            opacity: inView ? 1 : 0,
-            transform: inView ? 'scale(1)' : 'scale(0.92)',
-            transition: 'opacity 0.8s 0.1s, transform 0.8s 0.1s',
-          }}>
-            <BandSVG width={300} height={210} />
+          {/* Gambar Tengah (Public Folder) */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              padding: '0 20px'
+            }}
+          >
+            <img 
+              src="/band-center.png" // Ganti dengan nama file di folder public/ Anda
+              alt="PulseBand Essential Design"
+              style={{ 
+                width: '80%', 
+                maxWidth: 400, 
+                height: 'auto',
+                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.08))'
+              }} 
+            />
+          </motion.div>
+
+          {/* Kolom Kanan */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <PrincipleCard {...cards[2]} index={2} />
+            <PrincipleCard {...cards[3]} index={3} />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <PrincipleCard {...cards[2]} delay={0.2} inView={inView} />
-            <PrincipleCard {...cards[3]} delay={0.3} inView={inView} />
-          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
