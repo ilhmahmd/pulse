@@ -96,22 +96,10 @@ export default function CTA() {
               repeat: Infinity, 
               ease: "easeInOut" 
             }}
-            style={{
-              width: '100%',
-              maxWidth: '400px',
-              aspectRatio: '1 / 1', // Menyesuaikan untuk visual produk
-              borderRadius: 24,
-              overflow: 'hidden',
-              background: 'rgba(255,255,255,0.03)', 
-              border: '1px solid rgba(255,255,255,0.08)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
           >
             {/* Image Placeholder */}
             <img 
-              src="/path-to-your-image.png" 
+              src="/band.png" 
               alt="PulseBand"
               style={{ 
                 width: '100%', 
@@ -130,7 +118,6 @@ export default function CTA() {
               letterSpacing: '0.1em',
               position: 'absolute'
             }}>
-              Product Image Placeholder
             </span>
           </motion.div>
         </div>
